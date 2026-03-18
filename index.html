@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factory HUB | Blue Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<style>
+:root {
+    --primary-blue: #0046af;
+    --dark-blue: #012245;
+    --light-blue: #eef4ff;
+    --white: #ffffff;
+    --gray: #666;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; color: #333; line-height: 1.6; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+.top-bar { background: var(--dark-blue); color: var(--white); padding: 8px 0; font-size: 13px; }
+.top-bar .container { display: flex; justify-content: space-between; }
+.top-bar a { color: var(--white); margin-left: 15px; }
+
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid #eee; }
+.logo { font-family: 'Oswald', sans-serif; font-size: 26px; font-weight: 700; color: var(--dark-blue); }
+.logo span { color: var(--primary-blue); }
+.nav-links { list-style: none; display: flex; align-items: center; }
+.nav-links li { margin-left: 30px; }
+.nav-links a { text-decoration: none; color: var(--dark-blue); font-weight: 600; font-size: 14px; }
+.btn-cta { background: var(--primary-blue); color: var(--white) !important; padding: 10px 20px; border-radius: 4px; }
+
+/* Hero Section */
+.hero { 
+    height: 80vh; 
+    background: linear-gradient(to right, rgba(1, 34, 69, 0.9), rgba(1, 34, 69, 0.2)), 
+                url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&q=80&w=1470');
+    background-size: cover;
+    display: flex; align-items: center; color: var(--white);
+}
+.hero-box h5 { color: var(--primary-blue); text-transform: uppercase; letter-spacing: 2px; }
+.hero-box h1 { font-size: 55px; font-family: 'Oswald'; line-height: 1.1; margin: 15px 0; }
+.hero-box h1 span { color: var(--white); font-weight: 300; }
+.hero-box p { max-width: 500px; margin-bottom: 30px; opacity: 0.9; }
+
+.btn-blue { background: var(--primary-blue); color: #fff; padding: 15px 30px; text-decoration: none; display: inline-block; font-weight: 600; }
+.btn-outline { border: 2px solid #fff; color: #fff; padding: 13px 30px; text-decoration: none; margin-left: 15px; display: inline-block; }
+
+/* Services */
+.services { padding: 80px 0; }
+.section-title { text-align: center; margin-bottom: 50px; }
+.section-title span { color: var(--primary-blue); font-weight: bold; text-transform: uppercase; }
+.section-title h2 { font-size: 32px; font-family: 'Oswald'; color: var(--dark-blue); }
+
+.service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+.card { padding: 40px; border: 1px solid #eee; text-align: center; transition: 0.3s; background: var(--white); }
+.card i { font-size: 40px; color: var(--primary-blue); margin-bottom: 20px; }
+.card h3 { margin-bottom: 15px; color: var(--dark-blue); }
+.card a { color: var(--primary-blue); font-weight: bold; text-decoration: none; display: block; margin-top: 15px; }
+
+.card.active, .card:hover { 
+    background: var(--dark-blue); color: var(--white); border-color: var(--dark-blue);
+}
+.card.active i, .card:hover i, .card.active a, .card:hover a { color: var(--white); }
+/* Footer Base Styles */
+.main-footer {
+    background-color: #01162b; /* Deep Navy */
+    color: #ffffff;
+    padding: 80px 0 0 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+    gap: 40px;
+    padding-bottom: 60px;
+}
+
+.footer-col h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px;
+    margin-bottom: 30px;
+    position: relative;
+    padding-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.footer-col h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 40px;
+    height: 2px;
+    background-color: #0046af; /* Royal Blue */
+}
+
+/* Column 1: About */
+.about-col p {
+    color: #aec0d1;
+    font-size: 14px;
+    margin: 20px 0;
+}
+
+.footer-socials a {
+    display: inline-block;
+    width: 35px;
+    height: 35px;
+    background: #0a2540;
+    color: #fff;
+    text-align: center;
+    line-height: 35px;
+    margin-right: 8px;
+    border-radius: 3px;
+    transition: 0.3s;
+}
+
+.footer-socials a:hover {
+    background: #0046af;
+    transform: translateY(-3px);
+}
+
+/* Links Styles */
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: #aec0d1;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-links a i {
+    font-size: 10px;
+    margin-right: 8px;
+    color: #0046af;
+}
+
+.footer-links a:hover {
+    color: #ffffff;
+    padding-left: 5px;
+}
+
+/* Newsletter */
+.newsletter-form {
+    display: flex;
+    margin: 20px 0;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: #0a2540;
+    color: #fff;
+    outline: none;
+}
+
+.newsletter-form button {
+    background: #0046af;
+    color: #fff;
+    border: none;
+    padding: 0 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.newsletter-form button:hover {
+    background: #ffffff;
+    color: #0046af;
+}
+
+.footer-contact-item {
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.footer-contact-item i {
+    font-size: 30px;
+    color: #0046af;
+    margin-right: 15px;
+}
+
+.footer-contact-item span {
+    display: block;
+    font-size: 12px;
+    color: #aec0d1;
+}
+
+.footer-contact-item p {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+/* Copyright Bar */
+.copyright-bar {
+    background: #000c1a;
+    padding: 20px 0;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.copyright-bar p {
+    font-size: 13px;
+    color: #7089a1;
+}
+
+.copyright-bar span {
+    color: #0046af;
+    font-weight: 600;
+}
+
+/* Responsive Footer */
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+    <!-- Header Section -->
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <div class="contact-info">
+                    <span><i class="fas fa-phone-alt"></i> +91 90510 95153</span>
+                    <span><i class="fas fa-map-marker-alt"></i> 123 Industrial Park, Mumbai</span>
+                </div>
+                <div class="socials">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <nav class="navbar container">
+            <div class="logo">SCUBE<span>INDUSTRIES</span></div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Projects</a></li>
+                <li><a href="#" class="btn-cta">Request Quote</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-box">
+                <h5>Building the Future</h5>
+                <h1>Expert Industrial <br><span>Solutions & Logistics</span></h1>
+                <p>Leading the market in mechanical engineering and sustainable energy solutions with 24/7 support.</p>
+                <div class="hero-actions">
+                    <a href="#" class="btn-blue">Our Services</a>
+                    <a href="#" class="btn-outline">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services container">
+        <div class="section-title">
+            <span>Specializations</span>
+            <h2>Industrial Services</h2>
+        </div>
+        <div class="service-grid">
+            <div class="card">
+                <i class="fas fa-cog"></i>
+                <h3>Machinery</h3>
+                <p>Precision maintenance and installation of heavy-duty production lines.</p>
+                <a href="#">Read More +</a>
+            </div>
+            <div class="card active">
+                <i class="fas fa-ship"></i>
+                <h3>Marine Logistics</h3>
+                <p>Global shipping and supply chain management for large scale manufacturing.</p>
+                <a href="#">Read More +</a>
+            </div>
+            <div class="card">
+                <i class="fas fa-bolt"></i>
+                <h3>Energy Sector</h3>
+                <p>Providing grid solutions and renewable energy infrastructure globally.</p>
+                <a href="#">Read More +</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+    <div class="container footer-grid">
+        
+        <div class="footer-col about-col">
+            <div class="logo-light">SCUBE<span>INDUSTRIES</span></div>
+            <p>Leading the way in industrial excellence since 1998. We provide innovative engineering, manufacturing, and logistical solutions to clients worldwide.</p>
+            <div class="footer-socials">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul class="footer-links">
+                <li><a href="#"><i class="fas fa-chevron-right"></i> About Company</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Our Projects</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Latest News</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Industrial Services</h4>
+            <ul class="footer-links">
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Agricultural Engineering</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Chemical Research</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Metal Manufacturing</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Mechanical Works</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Oil & Gas</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Newsletter</h4>
+            <p>Subscribe to get the latest updates and industrial news.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Email Address" required>
+                <button type="submit"><i class="fas fa-paper-plane"></i></button>
+            </form>
+            <div class="footer-contact-item">
+                <i class="fas fa-headset"></i>
+                <div>
+                    <span>Support Call:</span>
+                    <p>+91 90510 95153</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="copyright-bar">
+        <div class="container">
+            <p>&copy; 2026 <span>Factory HUB</span>. All Rights Reserved. Designed for Industry.</p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
